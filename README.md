@@ -2,18 +2,17 @@
 
 [English](#english) · [Polski](#polski) · [License](#license)
 
-**English** · When motion stops, the module takes a photo and measures distance in 64 zones. Compare two events to see what changed and how far the objects are from the sensor.
+**Sensor Monitor** is a prototype remote monitoring system developed as an engineering thesis project. It combines a battery-powered module built on the Nordic nRF54L15 DK with an Android phone acting as a BLE-to-Wi-Fi gateway to Microsoft Azure. To conserve energy, the module takes a photo and records an 8 × 8 distance map when the motion sensor stops detecting movement. Comparing successive recordings helps users see what changed in the monitored area.
 
-**Polski** · Po ustaniu ruchu moduł wykonuje zdjęcie i mierzy odległość w 64 strefach. Porównując dwa zdarzenia, można zobaczyć, co się zmieniło i jak daleko od czujnika znajdują się przedmioty.
+**Sensor Monitor** to prototyp systemu zdalnego monitorowania opracowany w ramach pracy inżynierskiej. Bateryjny moduł zbudowany na płytce Nordic nRF54L15 DK przesyła dane przez BLE do smartfona z Androidem, który pełni funkcję bramy Wi-Fi i może przekazywać dane do chmury Microsoft Azure. Aby ograniczyć zużycie energii, moduł wykonuje zdjęcie i rejestruje mapę odległości 8 × 8 dopiero wtedy, gdy czujnik przestaje sygnalizować ruch. Porównanie kolejnych zapisów pozwala ocenić, co zmieniło się w obserwowanym obszarze.
 
 | Before / Przed | After / Po |
 | :---: | :---: |
 | [![Photo and distance map before the change](images/before.png)](images/before.png) | [![Zdjęcie i mapa odległości po zmianie](images/after.png)](images/after.png) |
-| Row 4, column 4: **40 cm** | Wiersz 4, kolumna 4: **70 cm** |
 
 ## English
 
-The **nRF54L15 DK** sends each JPEG and its 8 × 8 distance map over Bluetooth Low Energy to an Android phone. The phone stores events locally and can forward them to Microsoft Azure over Wi-Fi or mobile data. You can try the system without a cloud account.
+The phone stores events locally. You can try the system without a cloud account.
 
 ### First measurement
 
@@ -28,7 +27,7 @@ The app interface is in Polish. The prototype accepts one BLE connection at a ti
 
 ## Polski
 
-Płytka **nRF54L15 DK** przesyła zdjęcie JPEG i mapę odległości 8 × 8 przez Bluetooth Low Energy do telefonu z Androidem. Telefon zapisuje zdarzenia lokalnie i może przesyłać je do Microsoft Azure przez Wi-Fi lub sieć komórkową. Do pierwszego pomiaru nie potrzebujesz konta w chmurze.
+Telefon zapisuje zdarzenia lokalnie. Do pierwszego pomiaru nie potrzebujesz konta w chmurze.
 
 ### Pierwszy pomiar
 
