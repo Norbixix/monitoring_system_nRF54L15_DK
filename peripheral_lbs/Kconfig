@@ -1,0 +1,26 @@
+#
+# Copyright (c) 2018 Nordic Semiconductor
+#
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+#
+
+source "Kconfig.zephyr"
+
+menu "PIR and ToF BLE monitor"
+
+config APP_BT_SECURITY_ENABLED
+	bool "Enable optional BLE pairing and bonding"
+	default y
+	select BT_SMP
+	select BT_SETTINGS
+	select FLASH
+	select FLASH_PAGE_LAYOUT
+	select FLASH_MAP
+	select ZMS if (SOC_FLASH_NRF_RRAM || SOC_FLASH_NRF_MRAM)
+	select NVS if !(SOC_FLASH_NRF_RRAM || SOC_FLASH_NRF_MRAM)
+	select SETTINGS
+	help
+	  Enable pairing with a passkey displayed on the RTT console.
+	  Reading PIR status and enabling notifications do not require pairing.
+
+endmenu

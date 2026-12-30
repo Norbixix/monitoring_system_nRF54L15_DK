@@ -1,0 +1,12 @@
+# editors
+*.swp
+*~
+
+# build
+/build*/
+
+# Local Python viewer environment and bytecode
+/tools/.venv/
+__pycache__/
+*.pyc
+/photos/

@@ -1,0 +1,11 @@
+.venv/
+.python_packages/
+__pycache__/
+tests/
+downloads/
+local.settings.json
+.git/
+README.md
+download_event.py
+export_local_event.py
+view_events.py

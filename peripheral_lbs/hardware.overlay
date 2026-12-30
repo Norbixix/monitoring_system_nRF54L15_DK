@@ -1,0 +1,82 @@
+/* Shared wiring for the secure and non-secure nRF54L15 DK targets. */
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/pinctrl/nrf-pinctrl.h>
+
+/ {
+	zephyr,user {
+		/* OUT -> P0.02. Disconnect VCOM0/HWFC; keep VDD:IO at 3.3 V. */
+		pir-gpios = <&gpio0 2 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+	};
+	chosen {
+		/delete-property/ zephyr,console;
+		/delete-property/ zephyr,shell-uart;
+	};
+};
+
+/* The four DK buttons are not inputs to this application. */
+&{/buttons} {
+	status = "disabled";
+};
+
+/* Disconnect VCOM0/HWFC, VCOM1/HWFC and External memory in Board Configurator. */
+&uart20 { status = "disabled"; };
+&uart30 { status = "disabled"; };
+&mx25r64 { status = "disabled"; };
+&spi21 { status = "disabled"; };
+&spi22 { status = "disabled"; };
+&spi00 {
+	status = "okay";
+	pinctrl-0 = <&camera_spi_default>;
+	pinctrl-1 = <&camera_spi_sleep>;
+	pinctrl-names = "default", "sleep";
+	cs-gpios = <&gpio2 6 GPIO_ACTIVE_LOW>;
+	camera: camera@0 {
+		compatible = "app,arducam-mega";
+		reg = <0>;
+		spi-max-frequency = <4000000>;
+	};
+};
+
+&i2c21 {
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_FAST>;
+	pinctrl-0 = <&tof_i2c_default>;
+	pinctrl-1 = <&tof_i2c_sleep>;
+	pinctrl-names = "default", "sleep";
+
+	/* Pololu VIN -> PORT P1 VDD:IO at 3.3 V; GND -> DK GND. */
+	tof_sensor: vl53l5cx@29 {
+		compatible = "i2c-device";
+		reg = <0x29>;
+		status = "okay";
+	};
+};
+
+&pinctrl {
+	camera_spi_default: camera_spi_default {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 2, 1)>,
+				<NRF_PSEL(SPIM_MOSI, 2, 2)>, <NRF_PSEL(SPIM_MISO, 2, 4)>;
+		};
+	};
+	camera_spi_sleep: camera_spi_sleep {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 2, 1)>,
+				<NRF_PSEL(SPIM_MOSI, 2, 2)>, <NRF_PSEL(SPIM_MISO, 2, 4)>;
+			low-power-enable;
+		};
+	};
+	tof_i2c_default: tof_i2c_default {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SCL, 1, 4)>,
+				<NRF_PSEL(TWIM_SDA, 1, 5)>;
+		};
+	};
+	tof_i2c_sleep: tof_i2c_sleep {
+		group1 {
+			psels = <NRF_PSEL(TWIM_SCL, 1, 4)>,
+				<NRF_PSEL(TWIM_SDA, 1, 5)>;
+			low-power-enable;
+		};
+	};
+};
