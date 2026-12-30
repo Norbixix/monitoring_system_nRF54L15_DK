@@ -58,6 +58,18 @@ west build -b nrf54l15dk/nrf54l15/cpuapp/ns -d build .
 west flash -d build
 ```
 
+## Enclosure / Obudowa
+
+| Exterior / Widok zewnętrzny | Interior / Wnętrze |
+| :---: | :---: |
+| [![Enclosure](images/enclosure.png)](images/enclosure.png) | [![Wnętrze obudowy](images/interior.png)](images/interior.png) |
+
+[FreeCAD · Astra v0.2](enclosure/Astra.FCStd) · [STL · 15 parts / 15 części](enclosure/STL)
+
+Open the assembly in FreeCAD. For printing, import each STL file once into your slicer (millimetres, 100% scale). The parts are already oriented for printing.
+
+Model złożenia otworzysz w programie FreeCAD. Do druku wczytaj każdy plik STL po jednym razie w programie do przygotowania wydruku (milimetry, skala 100%). Części są już ustawione w orientacji do druku.
+
 ## Azure
 
 <details>
